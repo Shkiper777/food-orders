@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ еды</title>
+<style>
+  :root {
+    --bg: #faf7f2; --card: #ffffff; --ink: #2b2d42; --muted: #7a7d8c; --line: #e8e2d9;
+    --accent: #e4572e; --accent-dark: #c4431f; --ok: #2e9e5b; --warn: #e0a100; --bad: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1c22; --card: #25262e; --ink: #f1efe9; --muted: #9a9cab; --line: #383a45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { max-width: 980px; margin: 0 auto; padding: 20px 16px 8px; display: flex; flex-wrap: wrap;
+           align-items: center; gap: 12px 24px; justify-content: space-between; }
+  h1 { margin: 0; font-size: 26px; }
+  h1 span { color: var(--accent); }
+  h2 { margin: 0 0 12px; font-size: 18px; }
+  nav { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 16px;
+               border-radius: 999px; cursor: pointer; font: inherit; }
+  nav button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 980px; margin: 16px auto 60px; padding: 0 16px; }
+  .tab { display: none; } .tab.active { display: block; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .grow { flex: 1; min-width: 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .price { font-weight: 600; white-space: nowrap; }
+  input[type=text], input[type=number] { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
+        font: inherit; background: var(--bg); color: var(--ink); }
+  label { display: block; margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+  label input[type=checkbox] { margin-right: 6px; }
+  .btn { border: 0; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 9px; cursor: pointer; font: inherit; }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { background: var(--line); }
+  .btn.small { padding: 5px 10px; font-size: 14px; }
+  .btn.big { width: 100%; padding: 12px; font-size: 17px; margin-top: 8px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .qty { display: flex; align-items: center; gap: 8px; }
+  .qty button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+        color: var(--ink); cursor: pointer; font-size: 18px; line-height: 1; }
+  .qty b { min-width: 18px; text-align: center; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; background: var(--muted); }
+  .badge.NEW { background: var(--warn); } .badge.IN_KITCHEN, .badge.QUEUED { background: #4a7bd0; }
+  .badge.COOKING { background: var(--accent); } .badge.READY { background: var(--ok); }
+  .off { opacity: .55; }
+  .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding-top: 12px; border-top: 2px solid var(--line); }
+  .result { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--accent); }
+  .health { display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin-right: 5px; }
+  .dot.ok { background: var(--ok); } .dot.fail { background: var(--bad); }
+  .empty { color: var(--muted); padding: 8px 0; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 11px 18px; border-radius: 10px; max-width: 90vw; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #toast.show { opacity: 1; } #toast.error { background: var(--bad); color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Заказ <span>еды</span></h1>
+  <div class="health" id="health"></div>
+</header>
+<nav id="nav">
+  <button data-tab="order" class="active">Клиент: заказ</button>
+  <button data-tab="kitchen">Повар: кухня</button>
+  <button data-tab="menu">Менеджер: меню</button>
+</nav>
+
+<main>
+  <!-- Клиент -->
+  <section class="tab active" id="tab-order">
+    <div class="grid">
+      <div class="card">
+        <h2>Меню</h2>
+        <div id="dish-list"></div>
+      </div>
+      <div class="card">
+        <h2>Ваш заказ</h2>
+        <label>Ваше имя <input type="text" id="customer" placeholder="Например, Иван" maxlength="60"></label>
+        <div id="cart"></div>
+        <button class="btn big" id="submit-order">Оформить заказ</button>
+        <div id="order-result"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Заказы</h2>
+      <div id="orders"></div>
+    </div>
+  </section>
+
+  <!-- Кухня -->
+  <section class="tab" id="tab-kitchen">
+    <div class="card">
+      <h2>Тикеты на кухне</h2>
+      <div id="tickets"></div>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section class="tab" id="tab-menu">
+    <div class="grid">
+      <div class="card">
+        <h2>Новое блюдо</h2>
+        <label>Название <input type="text" id="dish-name" maxlength="80"></label>
+        <label>Цена, ₽ <input type="number" id="dish-price" min="0.01" step="0.01"></label>
+        <label><input type="checkbox" id="dish-available" checked>Есть в наличии</label>
+        <button class="btn" id="add-dish">Добавить</button>
+      </div>
+      <div class="card">
+        <h2>Блюда в меню</h2>
+        <div id="menu-admin"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const API = { menu: '/api/menu', orders: '/api/orders', kitchen: '/api/kitchen' };
+const STATUS_RU = { NEW: 'Принят', IN_KITCHEN: 'На кухне', QUEUED: 'В очереди', COOKING: 'Готовится', READY: 'Готов' };
+const state = { dishes: [], qty: {}, orders: [], tickets: [] };
+const $ = (s) => document.querySelector(s);
+
+// Создание элементов без innerHTML: текст всегда экранируется
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    el.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return el;
+}
+const money = (x) => Number(x).toLocaleString('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const badge = (s) => h('span', { class: 'badge ' + s }, STATUS_RU[s] || s);
+
+async function call(base, path, method = 'GET', body) {
+  const res = await fetch(base + path, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { /* не JSON */ }
+  if (!res.ok) throw new Error((data && (data.message || data.error)) || 'Ошибка ' + res.status);
+  return data;
+}
+
+let toastTimer;
+function toast(msg, isError) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.className = ''), 3500);
+}
+const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+
+// ---------- Меню (клиентская часть)
+function renderDishes() {
+  const box = $('#dish-list');
+  box.replaceChildren();
+  if (!state.dishes.length) box.append(h('div', { class: 'empty' }, 'Меню пока пустое. Блюда добавляет менеджер на вкладке «Менеджер: меню».'));
+  for (const d of state.dishes) {
+    const q = state.qty[d.id] || 0;
+    box.append(h('div', { class: 'row' + (d.available ? '' : ' off') },
+      h('div', { class: 'grow' }, h('div', {}, d.name), !d.available && h('div', { class: 'muted' }, 'Нет в наличии')),
+      h('div', { class: 'price' }, money(d.price)),
+      d.available && h('div', { class: 'qty' },
+        h('button', { onclick: () => setQty(d.id, q - 1), 'aria-label': 'Меньше' }, '−'),
+        h('b', {}, String(q)),
+        h('button', { onclick: () => setQty(d.id, q + 1), 'aria-label': 'Больше' }, '+'))));
+  }
+  renderCart();
+}
+function setQty(id, q) { state.qty[id] = Math.max(0, Math.min(20, q)); renderDishes(); }
+function renderCart() {
+  const box = $('#cart');
+  box.replaceChildren();
+  const chosen = state.dishes.filter((d) => d.available && state.qty[d.id] > 0);
+  if (!chosen.length) { box.append(h('div', { class: 'empty' }, 'Добавьте блюда кнопкой «+».')); return; }
+  let sum = 0;
+  for (const d of chosen) {
+    const line = d.price * state.qty[d.id];
+    sum += line;
+    box.append(h('div', { class: 'row' }, h('div', { class: 'grow' }, d.name + ' × ' + state.qty[d.id]), h('div', { class: 'price' }, money(line))));
+  }
+  box.append(h('div', { class: 'total' }, h('span', {}, 'Итого'), h('span', {}, money(sum))),
+             h('div', { class: 'muted' }, 'Окончательную сумму считает order-service по ценам из меню.'));
+}
+const submitOrder = guard(async () => {
+  const name = $('#customer').value.trim();
+  const items = state.dishes.filter((d) => d.available && state.qty[d.id] > 0)
+    .map((d) => ({ dishId: d.id, quantity: state.qty[d.id] }));
+  if (!name) return toast('Введите имя', true);
+  if (!items.length) return toast('Выберите хотя бы одно блюдо', true);
+  const order = await call(API.orders, '/orders', 'POST', { customerName: name, items });
+  state.qty = {};
+  renderDishes();
+  const warn = order.status === 'NEW';
+  $('#order-result').replaceChildren(h('div', { class: 'result' },
+    h('b', {}, 'Заказ №' + order.id + ' принят. '), 'Сумма: ' + money(order.total) + '. Статус: ', badge(order.status),
+    warn && h('div', { class: 'muted' }, 'Кухня сейчас недоступна, заказ сохранён и ждёт.')));
+  toast('Заказ оформлен');
+  loadOrders(); loadTickets();
+});
+
+// ---------- Заказы
+function renderOrders() {
+  const box = $('#orders');
+  box.replaceChildren();
+  if (!state.orders.length) { box.append(h('div', { class: 'empty' }, 'Заказов пока нет.')); return; }
+  for (const o of [...state.orders].reverse()) {
+    box.append(h('div', { class: 'row' },
+      h('div', { class: 'grow' },
+        h('div', {}, '№' + o.id + ' · ' + o.customerName),
+        h('div', { class: 'muted' }, o.items.map((i) => i.quantity + ' × ' + i.dishName).join(', '))),
+      h('div', { class: 'price' }, money(o.total)), badge(o.status)));
+  }
+}
+
+// ---------- Кухня
+function renderTickets() {
+  const box = $('#tickets');
+  box.replaceChildren();
+  if (!state.tickets.length) { box.append(h('div', { class: 'empty' }, 'Тикетов нет. Они появляются, когда клиент оформляет заказ.')); return; }
+  const rank = { QUEUED: 0, COOKING: 1, READY: 2 };
+  const list = [...state.tickets].sort((a, b) => rank[a.status] - rank[b.status] || a.id - b.id);
+  for (const t of list) {
+    const next = t.status === 'QUEUED' ? ['COOKING', 'Взять в работу'] : t.status === 'COOKING' ? ['READY', 'Готово'] : null;
+    box.append(h('div', { class: 'row' },
+      h('div', { class: 'grow' }, h('div', {}, 'Заказ №' + t.orderId), h('div', { class: 'muted' }, t.items)),
+      badge(t.status),
+      next && h('button', { class: 'btn small', onclick: guard(() => changeStatus(t.id, next[0])) }, next[1])));
+  }
+}
+async function changeStatus(id, status) {
+  await call(API.kitchen, '/tickets/' + id + '/status', 'PUT', { status });
+  toast('Статус обновлён, order-service уведомлён');
+  await Promise.all([loadTickets(), loadOrders()]);
+}
+
+// ---------- Меню (менеджер)
+function renderMenuAdmin() {
+  const box = $('#menu-admin');
+  box.replaceChildren();
+  if (!state.dishes.length) { box.append(h('div', { class: 'empty' }, 'Блюд пока нет.')); return; }
+  for (const d of state.dishes) {
+    box.append(h('div', { class: 'row' + (d.available ? '' : ' off') },
+      h('div', { class: 'grow' }, d.name, h('div', { class: 'muted' }, d.available ? 'В наличии' : 'Нет в наличии')),
+      h('div', { class: 'price' }, money(d.price)),
+      h('button', { class: 'btn ghost small', onclick: guard(() => toggleDish(d)) }, d.available ? 'Скрыть' : 'Вернуть'),
+      h('button', { class: 'btn ghost small', onclick: guard(() => deleteDish(d)) }, 'Удалить')));
+  }
+}
+const addDish = guard(async () => {
+  const name = $('#dish-name').value.trim();
+  const price = parseFloat($('#dish-price').value);
+  if (!name) return toast('Введите название', true);
+  if (!(price > 0)) return toast('Цена должна быть больше нуля', true);
+  await call(API.menu, '/dishes', 'POST', { name, price, available: $('#dish-available').checked });
+  $('#dish-name').value = ''; $('#dish-price').value = '';
+  toast('Блюдо добавлено');
+  await loadDishes();
+});
+async function toggleDish(d) {
+  await call(API.menu, '/dishes/' + d.id, 'PUT', { name: d.name, price: d.price, available: !d.available });
+  await loadDishes();
+}
+async function deleteDish(d) {
+  if (!confirm('Удалить «' + d.name + '»?')) return;
+  await call(API.menu, '/dishes/' + d.id, 'DELETE');
+  delete state.qty[d.id];
+  await loadDishes();
+}
+
+// ---------- Загрузка данных
+async function loadDishes() { state.dishes = await call(API.menu, '/dishes'); renderDishes(); renderMenuAdmin(); }
+async function loadOrders() { state.orders = await call(API.orders, '/orders'); renderOrders(); }
+async function loadTickets() { state.tickets = await call(API.kitchen, '/tickets'); renderTickets(); }
+
+// Индикаторы: отвечает ли каждый сервис
+async function checkHealth() {
+  const services = [['menu-service', API.menu + '/dishes'], ['order-service', API.orders + '/orders'], ['kitchen-service', API.kitchen + '/tickets']];
+  const box = $('#health');
+  const dots = await Promise.all(services.map(async ([name, url]) => {
+    let ok = false;
+    try { ok = (await fetch(url)).ok; } catch (e) { ok = false; }
+    return h('span', {}, h('span', { class: 'dot ' + (ok ? 'ok' : 'fail') }), name);
+  }));
+  box.replaceChildren(...dots);
+}
+
+// ---------- Вкладки
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === 'tab-' + name));
+  document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  location.hash = name;
+  refresh();
+}
+document.querySelectorAll('#nav button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+$('#submit-order').addEventListener('click', submitOrder);
+$('#add-dish').addEventListener('click', addDish);
+
+async function refresh() {
+  await Promise.allSettled([loadDishes(), loadOrders(), loadTickets(), checkHealth()]);
+}
+const start = location.hash.slice(1);
+if (['order', 'kitchen', 'menu'].includes(start)) showTab(start); else refresh();
+setInterval(refresh, 3000); // статусы обновляются сами
+</script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <rect width="1300" height="820" fill="#ffffff"/>
 <rect x="20" y="205" width="1060" height="380" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="8 6" rx="6"/>
 <text x="34" y="573" font-size="14" font-weight="bold" fill="#444">order-service [Container: Java 21, Spring Boot]</text>
-<rect x="40" y="40" width="220" height="100" rx="10" fill="#08427B" stroke="#073B6F" stroke-width="2"/>
-<text x="150.0" y="78.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Клиент</text>
-<text x="150.0" y="96.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Person]</text>
+<rect x="40" y="40" width="220" height="100" rx="10" fill="#438DD5" stroke="#3C7FC0" stroke-width="2"/>
+<text x="150.0" y="78.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">frontend</text>
+<text x="150.0" y="96.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Container: nginx, HTML/JS]</text>
 <text x="150.0" y="116.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Оформляет заказ</text>
 <rect x="420" y="40" width="260" height="100" rx="10" fill="#438DD5" stroke="#3C7FC0" stroke-width="2"/>
 <text x="550.0" y="78.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">kitchen-service</text>

@@ -1,5 +1,6 @@
-NAME                   IMAGE                               COMMAND                  SERVICE           CREATED          STATUS                    PORTS
-food-db                postgres:16                         "docker-entrypoint.s…"   db                33 seconds ago   Up 31 seconds (healthy)   5432/tcp
-food-kitchen-service   food-order-system-kitchen-service   "java -jar app.jar"      kitchen-service   32 seconds ago   Up 25 seconds             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
-food-menu-service      food-order-system-menu-service      "java -jar app.jar"      menu-service      32 seconds ago   Up 25 seconds             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
-food-order-service     food-order-system-order-service     "java -jar app.jar"      order-service     32 seconds ago   Up 24 seconds             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+NAME                   IMAGE                                                                     COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+food-db                postgres:16                                                               "docker-entrypoint.s…"   db                41 minutes ago   Up 41 minutes (healthy)   5432/tcp
+food-frontend          food-order-system-frontend                                                "/docker-entrypoint.…"   frontend          5 seconds ago    Up 4 seconds              0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+food-kitchen-service   sha256:9f63689ddba328bb3d7b05d007f31858dc8abdda9dccfdc6107d958713044346   "java -jar app.jar"      kitchen-service   41 minutes ago   Up 41 minutes             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+food-menu-service      sha256:e02ddd6004bf6b3ecc1fa82420ced08b946891035b89de95656266eeee496dc8   "java -jar app.jar"      menu-service      41 minutes ago   Up 41 minutes             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+food-order-service     sha256:bea009f304bc20812fc09fca057a70440c13a95e81c7bb085b2be92a96b7452b   "java -jar app.jar"      order-service     41 minutes ago   Up 41 minutes             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp

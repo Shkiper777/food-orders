@@ -8,11 +8,12 @@ OUT=docs/verification
 mkdir -p "$OUT"
 
 wait_all() {
-  echo "Жду запуск трёх сервисов..."
+  echo "Жду запуск сервисов и фронтенда..."
   for _ in $(seq 1 90); do
     if curl -s -o /dev/null -f http://localhost:8081/dishes \
       && curl -s -o /dev/null -f http://localhost:8082/orders \
-      && curl -s -o /dev/null -f http://localhost:8083/tickets; then
+      && curl -s -o /dev/null -f http://localhost:8083/tickets \
+      && curl -s -o /dev/null -f http://localhost:8080/api/orders/orders; then
       echo "Все сервисы готовы"; return 0
     fi
     sleep 2
@@ -31,6 +32,14 @@ docker compose ps | tee "$OUT/compose-ps.txt"
 
 echo ">>> 3. Пользовательский сценарий и проверка API"
 bash scripts/scenario.sh | tee "$OUT/api-check.txt"
+{
+  echo
+  echo "=== Фронтенд: страница и прокси к сервисам ==="
+  echo "\$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/"
+  curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8080/
+  echo "\$ curl http://localhost:8080/api/orders/orders   (через nginx, как из браузера)"
+  curl -s http://localhost:8080/api/orders/orders; echo
+} | tee -a "$OUT/api-check.txt"
 
 echo ">>> 4. Перезапуск: docker compose down, затем up (volume db_data сохраняется)"
 {

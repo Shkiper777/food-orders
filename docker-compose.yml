@@ -80,6 +80,19 @@ services:
       - food-net
     restart: on-failure
 
+  frontend:
+    build: ./frontend
+    container_name: food-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - menu-service
+      - order-service
+      - kitchen-service
+    networks:
+      - food-net
+    restart: on-failure
+
 networks:
   food-net:
 

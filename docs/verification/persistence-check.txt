@@ -1,4 +1,8 @@
 $ docker compose down
+ Container food-frontend Stopping 
+ Container food-frontend Stopped 
+ Container food-frontend Removing 
+ Container food-frontend Removed 
  Container food-order-service Stopping 
  Container food-order-service Stopped 
  Container food-order-service Removing 
@@ -25,12 +29,14 @@ $ docker compose up -d
  Network food-order-system_food-net Created 
  Container food-db Creating 
  Container food-db Created 
- Container food-kitchen-service Creating 
  Container food-menu-service Creating 
+ Container food-kitchen-service Creating 
  Container food-menu-service Created 
  Container food-kitchen-service Created 
  Container food-order-service Creating 
  Container food-order-service Created 
+ Container food-frontend Creating 
+ Container food-frontend Created 
  Container food-db Starting 
  Container food-db Started 
  Container food-db Waiting 
@@ -41,13 +47,16 @@ $ docker compose up -d
  Container food-kitchen-service Started 
  Container food-order-service Starting 
  Container food-order-service Started 
+ Container food-frontend Starting 
+ Container food-frontend Started 
 
 $ docker compose ps
 NAME                   IMAGE                               COMMAND                  SERVICE           CREATED          STATUS                    PORTS
-food-db                postgres:16                         "docker-entrypoint.s…"   db                35 seconds ago   Up 33 seconds (healthy)   5432/tcp
-food-kitchen-service   food-order-system-kitchen-service   "java -jar app.jar"      kitchen-service   34 seconds ago   Up 26 seconds             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
-food-menu-service      food-order-system-menu-service      "java -jar app.jar"      menu-service      34 seconds ago   Up 27 seconds             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
-food-order-service     food-order-system-order-service     "java -jar app.jar"      order-service     34 seconds ago   Up 26 seconds             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+food-db                postgres:16                         "docker-entrypoint.s…"   db                36 seconds ago   Up 34 seconds (healthy)   5432/tcp
+food-frontend          food-order-system-frontend          "/docker-entrypoint.…"   frontend          35 seconds ago   Up 26 seconds             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+food-kitchen-service   food-order-system-kitchen-service   "java -jar app.jar"      kitchen-service   36 seconds ago   Up 28 seconds             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+food-menu-service      food-order-system-menu-service      "java -jar app.jar"      menu-service      36 seconds ago   Up 28 seconds             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+food-order-service     food-order-system-order-service     "java -jar app.jar"      order-service     36 seconds ago   Up 27 seconds             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
 
 $ curl http://localhost:8081/dishes   (после перезапуска)
 []

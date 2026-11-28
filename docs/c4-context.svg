@@ -26,5 +26,5 @@
 <line x1="620.0" y1="150" x2="620.0" y2="290" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
 <rect x="568.8" y="203.0" width="102.4" height="34" fill="#fff" fill-opacity="0.92"/>
 <text x="620.0" y="217.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">Управляет меню</text><text x="620.0" y="232.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
-<text x="20" y="546" font-size="12" fill="#555">Клиенты системы - curl или Postman (отдельного веб-интерфейса нет).</text>
+<text x="20" y="546" font-size="12" fill="#555">Работа через веб-интерфейс (frontend); для проверки API также curl и Postman.</text>
 </svg>
