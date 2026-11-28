@@ -1,0 +1,87 @@
+services:
+  db:
+    image: postgres:16
+    container_name: food-db
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - food-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  menu-service:
+    build: ./menu-service
+    container_name: food-menu-service
+    environment:
+      # db - имя сервиса выше, Docker DNS внутри сети food-net разрешает его в адрес контейнера
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: app
+      DB_USER: postgres
+      DB_PASSWORD: "1234"
+    ports:
+      - "8081:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - food-net
+    restart: on-failure
+
+  kitchen-service:
+    build: ./kitchen-service
+    container_name: food-kitchen-service
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: app
+      DB_USER: postgres
+      DB_PASSWORD: "1234"
+      # kitchen-service сообщает order-service о смене статуса
+      ORDER_SERVICE_URL: http://order-service:8082
+    ports:
+      - "8083:8083"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - food-net
+    restart: on-failure
+
+  order-service:
+    build: ./order-service
+    container_name: food-order-service
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: app
+      DB_USER: postgres
+      DB_PASSWORD: "1234"
+      # order-service ходит в меню за ценами и на кухню с готовым заказом
+      MENU_SERVICE_URL: http://menu-service:8081
+      KITCHEN_SERVICE_URL: http://kitchen-service:8083
+    ports:
+      - "8082:8082"
+    depends_on:
+      db:
+        condition: service_healthy
+      menu-service:
+        condition: service_started
+      kitchen-service:
+        condition: service_started
+    networks:
+      - food-net
+    restart: on-failure
+
+networks:
+  food-net:
+
+volumes:
+  db_data:

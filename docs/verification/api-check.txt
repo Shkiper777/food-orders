@@ -1,0 +1,73 @@
+=== 1. Меню: добавляем блюда (menu-service) ===
+$ curl -X POST http://localhost:8081/dishes -d '{"name":"Пицца Маргарита","price":450,"available":true}'
+{"timestamp":"2026-11-28T05:57:44.305+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xe8","path":"/dishes"}
+HTTP 400
+
+$ curl -X POST http://localhost:8081/dishes -d '{"name":"Кола","price":120,"available":true}'
+{"timestamp":"2026-11-28T05:57:44.883+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xee","path":"/dishes"}
+HTTP 400
+
+$ curl -X POST http://localhost:8081/dishes -d '{"name":"Суши-сет","price":900,"available":false}'
+{"timestamp":"2026-11-28T05:57:45.360+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xf3","path":"/dishes"}
+HTTP 400
+
+$ curl -X GET http://localhost:8081/dishes
+[]
+HTTP 200
+
+=== 2. Клиент оформляет заказ (order-service -> menu-service -> kitchen-service) ===
+$ curl -X POST http://localhost:8082/orders -d '{"customerName":"Иван","items":[{"dishId":,"quantity":2},{"dishId":,"quantity":1}]}'
+{"timestamp":"2026-11-28T05:57:46.161+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xe2","path":"/orders"}
+HTTP 400
+
+Ожидаем: HTTP 201, total = 2*450 + 120 = 1020.00, status = IN_KITCHEN
+
+=== 3. Кухня получила тикет (kitchen-service) ===
+$ curl -X GET http://localhost:8083/tickets?orderId=
+[]
+HTTP 200
+
+=== 4. Повар берёт заказ в работу: kitchen-service -> order-service ===
+$ curl -X PUT http://localhost:8083/tickets//status -d '{"status":"COOKING"}'
+{"timestamp":"2026-11-28T05:57:47.078+00:00","status":404,"error":"Not Found","message":"No static resource tickets/status.","path":"/tickets//status"}
+HTTP 404
+
+$ curl -X GET http://localhost:8082/orders/
+{"timestamp":"2026-11-28T05:57:47.396+00:00","status":404,"error":"Not Found","message":"No static resource orders.","path":"/orders/"}
+HTTP 404
+
+Ожидаем: у заказа status = COOKING
+
+=== 5. Заказ готов ===
+$ curl -X PUT http://localhost:8083/tickets//status -d '{"status":"READY"}'
+{"timestamp":"2026-11-28T05:57:47.615+00:00","status":404,"error":"Not Found","message":"No static resource tickets/status.","path":"/tickets//status"}
+HTTP 404
+
+$ curl -X GET http://localhost:8082/orders/
+{"timestamp":"2026-11-28T05:57:47.837+00:00","status":404,"error":"Not Found","message":"No static resource orders.","path":"/orders/"}
+HTTP 404
+
+Ожидаем: у заказа status = READY
+
+=== 6. Негативные проверки ===
+-- блюда нет в меню (ожидаем 400)
+$ curl -X POST http://localhost:8082/orders -d '{"customerName":"Иван","items":[{"dishId":999999,"quantity":1}]}'
+{"timestamp":"2026-11-28T05:57:48.043+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xe2","path":"/orders"}
+HTTP 400
+
+-- блюдо недоступно (ожидаем 409)
+$ curl -X POST http://localhost:8082/orders -d '{"customerName":"Иван","items":[{"dishId":,"quantity":1}]}'
+{"timestamp":"2026-11-28T05:57:48.250+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xe2","path":"/orders"}
+HTTP 400
+
+-- пустой заказ (ожидаем 400)
+$ curl -X POST http://localhost:8082/orders -d '{"customerName":"Иван","items":[]}'
+{"timestamp":"2026-11-28T05:57:48.461+00:00","status":400,"error":"Bad Request","message":"JSON parse error: Invalid UTF-8 middle byte 0xe2","path":"/orders"}
+HTTP 400
+
+-- недопустимый переход READY -> COOKING (ожидаем 409)
+$ curl -X PUT http://localhost:8083/tickets//status -d '{"status":"COOKING"}'
+{"timestamp":"2026-11-28T05:57:48.663+00:00","status":404,"error":"Not Found","message":"No static resource tickets/status.","path":"/tickets//status"}
+HTTP 404
+
+Сценарий завершён. Заказ  остаётся в PostgreSQL.

@@ -1,0 +1,108 @@
+food-kitchen-service  | 
+food-kitchen-service  |   .   ____          _            __ _ _
+food-kitchen-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+food-kitchen-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+food-kitchen-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+food-kitchen-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+food-kitchen-service  |  =========|_|==============|___/=/_/_/_/
+food-kitchen-service  | 
+food-kitchen-service  |  :: Spring Boot ::                (v3.3.5)
+food-kitchen-service  | 
+food-kitchen-service  | 2026-11-28T05:58:05.424Z  INFO 1 --- [kitchen-service] [           main] com.example.kitchen.KitchenApplication   : Starting KitchenApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+food-kitchen-service  | 2026-11-28T05:58:05.443Z  INFO 1 --- [kitchen-service] [           main] com.example.kitchen.KitchenApplication   : No active profile set, falling back to 1 default profile: "default"
+food-kitchen-service  | 2026-11-28T05:58:08.557Z  INFO 1 --- [kitchen-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+food-menu-service     | 
+food-menu-service     |   .   ____          _            __ _ _
+food-menu-service     |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+food-db               | 
+food-db               | PostgreSQL Database directory appears to contain a database; Skipping initialization
+food-order-service    | 
+food-order-service    |   .   ____          _            __ _ _
+food-order-service    |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+food-order-service    | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+food-order-service    |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+food-order-service    |   '  |____| .__|_| |_|_| |_\__, | / / / /
+food-order-service    |  =========|_|==============|___/=/_/_/_/
+food-db               | 
+food-order-service    | 
+food-order-service    |  :: Spring Boot ::                (v3.3.5)
+food-order-service    | 
+food-db               | 2026-11-28 05:57:55.096 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+food-db               | 2026-11-28 05:57:55.096 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+food-db               | 2026-11-28 05:57:55.097 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+food-order-service    | 2026-11-28T05:58:06.195Z  INFO 1 --- [order-service] [           main] com.example.order.OrderApplication       : Starting OrderApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+food-order-service    | 2026-11-28T05:58:06.207Z  INFO 1 --- [order-service] [           main] com.example.order.OrderApplication       : No active profile set, falling back to 1 default profile: "default"
+food-menu-service     | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+food-kitchen-service  | 2026-11-28T05:58:08.744Z  INFO 1 --- [kitchen-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 159 ms. Found 1 JPA repository interface.
+food-order-service    | 2026-11-28T05:58:09.152Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+food-order-service    | 2026-11-28T05:58:09.346Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 165 ms. Found 1 JPA repository interface.
+food-menu-service     |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+food-kitchen-service  | 2026-11-28T05:58:10.957Z  INFO 1 --- [kitchen-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+food-kitchen-service  | 2026-11-28T05:58:11.019Z  INFO 1 --- [kitchen-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+food-db               | 2026-11-28 05:57:55.106 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+food-db               | 2026-11-28 05:57:55.122 UTC [29] LOG:  database system was shut down at 2026-11-28 05:57:51 UTC
+food-kitchen-service  | 2026-11-28T05:58:11.020Z  INFO 1 --- [kitchen-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+food-kitchen-service  | 2026-11-28T05:58:11.156Z  INFO 1 --- [kitchen-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+food-kitchen-service  | 2026-11-28T05:58:11.163Z  INFO 1 --- [kitchen-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5485 ms
+food-menu-service     |   '  |____| .__|_| |_|_| |_\__, | / / / /
+food-menu-service     |  =========|_|==============|___/=/_/_/_/
+food-menu-service     | 
+food-menu-service     |  :: Spring Boot ::                (v3.3.5)
+food-order-service    | 2026-11-28T05:58:11.865Z  INFO 1 --- [order-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+food-order-service    | 2026-11-28T05:58:11.920Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+food-order-service    | 2026-11-28T05:58:11.920Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+food-kitchen-service  | 2026-11-28T05:58:11.918Z  INFO 1 --- [kitchen-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+food-kitchen-service  | 2026-11-28T05:58:12.221Z  INFO 1 --- [kitchen-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+food-kitchen-service  | 2026-11-28T05:58:12.405Z  INFO 1 --- [kitchen-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+food-menu-service     | 
+food-menu-service     | 2026-11-28T05:58:04.739Z  INFO 1 --- [menu-service] [           main] com.example.menu.MenuApplication         : Starting MenuApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+food-menu-service     | 2026-11-28T05:58:04.748Z  INFO 1 --- [menu-service] [           main] com.example.menu.MenuApplication         : No active profile set, falling back to 1 default profile: "default"
+food-order-service    | 2026-11-28T05:58:12.061Z  INFO 1 --- [order-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+food-order-service    | 2026-11-28T05:58:12.066Z  INFO 1 --- [order-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5594 ms
+food-menu-service     | 2026-11-28T05:58:07.972Z  INFO 1 --- [menu-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+food-kitchen-service  | 2026-11-28T05:58:14.081Z  INFO 1 --- [kitchen-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+food-kitchen-service  | 2026-11-28T05:58:14.238Z  INFO 1 --- [kitchen-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+food-kitchen-service  | 2026-11-28T05:58:15.132Z  INFO 1 --- [kitchen-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@44d43cc9
+food-db               | 2026-11-28 05:57:55.139 UTC [1] LOG:  database system is ready to accept connections
+food-kitchen-service  | 2026-11-28T05:58:15.140Z  INFO 1 --- [kitchen-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+food-kitchen-service  | 2026-11-28T05:58:18.011Z  INFO 1 --- [kitchen-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+food-kitchen-service  | 2026-11-28T05:58:18.139Z  INFO 1 --- [kitchen-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+food-kitchen-service  | 2026-11-28T05:58:22.030Z  INFO 1 --- [kitchen-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+food-kitchen-service  | 2026-11-28T05:58:22.062Z  INFO 1 --- [kitchen-service] [           main] com.example.kitchen.KitchenApplication   : Started KitchenApplication in 18.524 seconds (process running for 20.505)
+food-kitchen-service  | 2026-11-28T05:58:26.632Z  INFO 1 --- [kitchen-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+food-kitchen-service  | 2026-11-28T05:58:26.632Z  INFO 1 --- [kitchen-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+food-order-service    | 2026-11-28T05:58:12.796Z  INFO 1 --- [order-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+food-order-service    | 2026-11-28T05:58:13.100Z  INFO 1 --- [order-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+food-menu-service     | 2026-11-28T05:58:08.175Z  INFO 1 --- [menu-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 169 ms. Found 1 JPA repository interface.
+food-menu-service     | 2026-11-28T05:58:10.295Z  INFO 1 --- [menu-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+food-menu-service     | 2026-11-28T05:58:10.354Z  INFO 1 --- [menu-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+food-menu-service     | 2026-11-28T05:58:10.356Z  INFO 1 --- [menu-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+food-menu-service     | 2026-11-28T05:58:10.509Z  INFO 1 --- [menu-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+food-kitchen-service  | 2026-11-28T05:58:26.636Z  INFO 1 --- [kitchen-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+food-order-service    | 2026-11-28T05:58:13.279Z  INFO 1 --- [order-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+food-order-service    | 2026-11-28T05:58:14.942Z  INFO 1 --- [order-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+food-order-service    | 2026-11-28T05:58:15.076Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+food-order-service    | 2026-11-28T05:58:15.859Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@600bbf9e
+food-order-service    | 2026-11-28T05:58:15.866Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+food-order-service    | 2026-11-28T05:58:19.336Z  INFO 1 --- [order-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+food-order-service    | 2026-11-28T05:58:19.717Z  INFO 1 --- [order-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+food-order-service    | 2026-11-28T05:58:23.042Z  INFO 1 --- [order-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+food-order-service    | 2026-11-28T05:58:23.077Z  INFO 1 --- [order-service] [           main] com.example.order.OrderApplication       : Started OrderApplication in 18.889 seconds (process running for 20.911)
+food-menu-service     | 2026-11-28T05:58:10.517Z  INFO 1 --- [menu-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5552 ms
+food-order-service    | 2026-11-28T05:58:25.677Z  INFO 1 --- [order-service] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+food-menu-service     | 2026-11-28T05:58:11.306Z  INFO 1 --- [menu-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+food-menu-service     | 2026-11-28T05:58:11.677Z  INFO 1 --- [menu-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+food-menu-service     | 2026-11-28T05:58:11.851Z  INFO 1 --- [menu-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+food-menu-service     | 2026-11-28T05:58:13.476Z  INFO 1 --- [menu-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+food-order-service    | 2026-11-28T05:58:25.677Z  INFO 1 --- [order-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+food-order-service    | 2026-11-28T05:58:25.682Z  INFO 1 --- [order-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+food-menu-service     | 2026-11-28T05:58:13.636Z  INFO 1 --- [menu-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+food-menu-service     | 2026-11-28T05:58:14.591Z  INFO 1 --- [menu-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6f07d414
+food-menu-service     | 2026-11-28T05:58:14.600Z  INFO 1 --- [menu-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+food-menu-service     | 2026-11-28T05:58:17.756Z  INFO 1 --- [menu-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+food-menu-service     | 2026-11-28T05:58:17.874Z  INFO 1 --- [menu-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+food-menu-service     | 2026-11-28T05:58:20.697Z  INFO 1 --- [menu-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+food-menu-service     | 2026-11-28T05:58:20.761Z  INFO 1 --- [menu-service] [           main] com.example.menu.MenuApplication         : Started MenuApplication in 17.832 seconds (process running for 19.803)
+food-menu-service     | 2026-11-28T05:58:21.961Z  INFO 1 --- [menu-service] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+food-menu-service     | 2026-11-28T05:58:21.962Z  INFO 1 --- [menu-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+food-menu-service     | 2026-11-28T05:58:21.969Z  INFO 1 --- [menu-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms

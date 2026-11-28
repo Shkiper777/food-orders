@@ -1,0 +1,5 @@
+NAME                   IMAGE                               COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+food-db                postgres:16                         "docker-entrypoint.s…"   db                33 seconds ago   Up 31 seconds (healthy)   5432/tcp
+food-kitchen-service   food-order-system-kitchen-service   "java -jar app.jar"      kitchen-service   32 seconds ago   Up 25 seconds             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+food-menu-service      food-order-system-menu-service      "java -jar app.jar"      menu-service      32 seconds ago   Up 25 seconds             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+food-order-service     food-order-system-order-service     "java -jar app.jar"      order-service     32 seconds ago   Up 24 seconds             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp

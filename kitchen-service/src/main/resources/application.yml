@@ -1,0 +1,20 @@
+server:
+  port: 8083
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: kitchen-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:app}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:1234}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+# Адрес order-service: в Docker Compose это имя сервиса order-service
+order-service:
+  url: ${ORDER_SERVICE_URL:http://localhost:8082}

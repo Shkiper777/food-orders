@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="820" viewBox="0 0 1300 820" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="1300" height="820" fill="#ffffff"/>
+<rect x="20" y="205" width="1060" height="380" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="8 6" rx="6"/>
+<text x="34" y="573" font-size="14" font-weight="bold" fill="#444">order-service [Container: Java 21, Spring Boot]</text>
+<rect x="40" y="40" width="220" height="100" rx="10" fill="#08427B" stroke="#073B6F" stroke-width="2"/>
+<text x="150.0" y="78.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Клиент</text>
+<text x="150.0" y="96.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Person]</text>
+<text x="150.0" y="116.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Оформляет заказ</text>
+<rect x="420" y="40" width="260" height="100" rx="10" fill="#438DD5" stroke="#3C7FC0" stroke-width="2"/>
+<text x="550.0" y="78.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">kitchen-service</text>
+<text x="550.0" y="96.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Container]</text>
+<text x="550.0" y="116.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Меняет статус заказа</text>
+<rect x="60" y="270" width="240" height="120" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="2"/>
+<text x="180.0" y="311.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000000">OrderController</text>
+<text x="180.0" y="329.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#000000">[Component: Spring @RestController]</text>
+<text x="180.0" y="349.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">REST: /orders, /orders/{id},</text><text x="180.0" y="364.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">/orders/{id}/status</text>
+<rect x="420" y="270" width="240" height="120" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="2"/>
+<text x="540.0" y="311.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000000">OrderService</text>
+<text x="540.0" y="329.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#000000">[Component: Spring @Service]</text>
+<text x="540.0" y="349.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">Логика заказа: проверка блюд,</text><text x="540.0" y="364.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">сумма, отправка на кухню</text>
+<rect x="780" y="230" width="260" height="100" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="2"/>
+<text x="910.0" y="268.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#000000">KitchenClient</text>
+<text x="910.0" y="286.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#000000">[Component: RestClient]</text>
+<text x="910.0" y="306.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">POST /tickets в kitchen-service</text>
+<rect x="780" y="410" width="260" height="100" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="2"/>
+<text x="910.0" y="448.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#000000">MenuClient</text>
+<text x="910.0" y="466.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#000000">[Component: RestClient]</text>
+<text x="910.0" y="486.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">GET /dishes/{id} в menu-service</text>
+<rect x="420" y="440" width="240" height="110" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="2"/>
+<text x="540.0" y="483.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#000000">OrderRepository</text>
+<text x="540.0" y="501.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#000000">[Component: Spring Data JPA]</text>
+<text x="540.0" y="521.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">Хранение FoodOrder и OrderItem</text>
+<rect x="780" y="660" width="260" height="100" rx="10" fill="#438DD5" stroke="#3C7FC0" stroke-width="2"/>
+<text x="910.0" y="698.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">menu-service</text>
+<text x="910.0" y="716.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Container]</text>
+<text x="910.0" y="736.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Каталог блюд</text>
+<path d="M400,674 A140.0,14 0 0 1 680,674 V746 A140.0,14 0 0 1 400,746 Z" fill="#438DD5" stroke="#3C7FC0" stroke-width="2"/>
+<path d="M400,674 A140.0,14 0 0 0 680,674" fill="none" stroke="#3C7FC0" stroke-width="2"/>
+<text x="540.0" y="708.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">db</text>
+<text x="540.0" y="726.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Container: PostgreSQL 16]</text>
+<text x="540.0" y="746.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Таблицы orders, order_items</text>
+<line x1="106.0" y1="140" x2="132.0" y2="270" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="56.2" y="188.0" width="115.6" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="114.0" y="202.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">POST /orders,</text><text x="114.0" y="217.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">GET /orders/{id}</text>
+<line x1="446.0" y1="140" x2="276.0" y2="270" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="340.1" y="195.5" width="161.8" height="19" fill="#fff" fill-opacity="0.92"/>
+<text x="421.0" y="209.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">PUT /orders/{id}/status</text>
+<line x1="300" y1="330.0" x2="420" y2="330.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="328.6" y="310.5" width="62.8" height="19" fill="#fff" fill-opacity="0.92"/>
+<text x="360.0" y="324.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">вызывает</text>
+<line x1="660" y1="300.0" x2="780" y2="280.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="668.8" y="261.0" width="102.4" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="720.0" y="275.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">отправляет</text><text x="720.0" y="290.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">заказ на кухню</text>
+<line x1="660" y1="360.0" x2="780" y2="460.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="672.1" y="407.0" width="95.8" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="720.0" y="421.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">узнаёт цену</text><text x="720.0" y="436.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">и доступность</text>
+<line x1="540.0" y1="390" x2="540.0" y2="440" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="550.3" y="398.0" width="69.4" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="585.0" y="412.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">сохраняет</text><text x="585.0" y="427.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">и читает</text>
+<line x1="910.0" y1="230" x2="680" y2="90.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="782.1" y="143.0" width="95.8" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="830.0" y="157.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">POST /tickets</text><text x="830.0" y="172.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
+<line x1="910.0" y1="510" x2="910.0" y2="660" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="912.2" y="568.0" width="115.6" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="970.0" y="582.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">GET /dishes/{id}</text><text x="970.0" y="597.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
+<line x1="540.0" y1="550" x2="540.0" y2="660" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="545.2" y="595.5" width="49.6" height="19" fill="#fff" fill-opacity="0.92"/>
+<text x="570.0" y="609.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[JDBC]</text>
+</svg>

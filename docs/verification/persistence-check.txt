@@ -1,0 +1,65 @@
+$ docker compose down
+ Container food-order-service Stopping 
+ Container food-order-service Stopped 
+ Container food-order-service Removing 
+ Container food-order-service Removed 
+ Container food-kitchen-service Stopping 
+ Container food-menu-service Stopping 
+ Container food-menu-service Stopped 
+ Container food-menu-service Removing 
+ Container food-menu-service Removed 
+ Container food-kitchen-service Stopped 
+ Container food-kitchen-service Removing 
+ Container food-kitchen-service Removed 
+ Container food-db Stopping 
+ Container food-db Stopped 
+ Container food-db Removing 
+ Container food-db Removed 
+ Network food-order-system_food-net Removing 
+ Network food-order-system_food-net Removed 
+
+$ docker compose up -d
+ Network food-order-system_food-net Creating 
+ Network food-order-system_food-net Creating 
+ Network food-order-system_food-net Created 
+ Network food-order-system_food-net Created 
+ Container food-db Creating 
+ Container food-db Created 
+ Container food-kitchen-service Creating 
+ Container food-menu-service Creating 
+ Container food-menu-service Created 
+ Container food-kitchen-service Created 
+ Container food-order-service Creating 
+ Container food-order-service Created 
+ Container food-db Starting 
+ Container food-db Started 
+ Container food-db Waiting 
+ Container food-db Healthy 
+ Container food-menu-service Starting 
+ Container food-kitchen-service Starting 
+ Container food-menu-service Started 
+ Container food-kitchen-service Started 
+ Container food-order-service Starting 
+ Container food-order-service Started 
+
+$ docker compose ps
+NAME                   IMAGE                               COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+food-db                postgres:16                         "docker-entrypoint.s…"   db                35 seconds ago   Up 33 seconds (healthy)   5432/tcp
+food-kitchen-service   food-order-system-kitchen-service   "java -jar app.jar"      kitchen-service   34 seconds ago   Up 26 seconds             0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+food-menu-service      food-order-system-menu-service      "java -jar app.jar"      menu-service      34 seconds ago   Up 27 seconds             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+food-order-service     food-order-system-order-service     "java -jar app.jar"      order-service     34 seconds ago   Up 26 seconds             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+
+$ curl http://localhost:8081/dishes   (после перезапуска)
+[]
+
+$ curl http://localhost:8082/orders   (после перезапуска)
+[]
+
+$ curl http://localhost:8083/tickets   (после перезапуска)
+[]
+
+$ docker exec food-db psql -U postgres -d app -c "SELECT id, customer_name, status, total FROM orders;"
+ id | customer_name | status | total 
+----+---------------+--------+-------
+(0 rows)
+

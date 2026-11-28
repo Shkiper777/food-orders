@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "Food Order System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Запускать папки сверху вниз: меню -> заказ -> кухня -> проверка."
+  },
+  "variable": [
+    {
+      "key": "menuUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "orderUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "kitchenUrl",
+      "value": "http://localhost:8083"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Меню (menu-service)",
+      "item": [
+        {
+          "name": "Создать блюдо",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{menuUrl}}/dishes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Пицца Маргарита\",\n  \"price\": 450,\n  \"available\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('dishId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Список блюд",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{menuUrl}}/dishes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Заказ (order-service)",
+      "item": [
+        {
+          "name": "Создать заказ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{orderUrl}}/orders"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Иван\",\n  \"items\": [\n    {\n      \"dishId\": \"{{dishId}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('orderId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Заказ по id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{orderUrl}}/orders/{{orderId}}"
+            }
+          }
+        },
+        {
+          "name": "Список заказов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{orderUrl}}/orders"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Кухня (kitchen-service)",
+      "item": [
+        {
+          "name": "Тикет по заказу",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{kitchenUrl}}/tickets?orderId={{orderId}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('ticketId', json[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Статус COOKING",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kitchenUrl}}/tickets/{{ticketId}}/status"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COOKING\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Статус READY",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kitchenUrl}}/tickets/{{ticketId}}/status"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"READY\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Проверка результата",
+      "item": [
+        {
+          "name": "Заказ должен быть READY",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{orderUrl}}/orders/{{orderId}}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

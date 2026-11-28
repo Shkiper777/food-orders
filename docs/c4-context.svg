@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="560" viewBox="0 0 1230 560" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="1230" height="560" fill="#ffffff"/>
+<rect x="30" y="300" width="220" height="120" rx="10" fill="#08427B" stroke="#073B6F" stroke-width="2"/>
+<text x="140.0" y="341.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Клиент</text>
+<text x="140.0" y="359.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Person]</text>
+<text x="140.0" y="379.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Смотрит меню, оформляет заказ</text><text x="140.0" y="394.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">и следит за его статусом</text>
+<rect x="980" y="300" width="220" height="120" rx="10" fill="#08427B" stroke="#073B6F" stroke-width="2"/>
+<text x="1090.0" y="333.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Повар</text>
+<text x="1090.0" y="351.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Person]</text>
+<text x="1090.0" y="371.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Видит заказы на кухне и</text><text x="1090.0" y="386.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">отмечает, что готовится и что</text><text x="1090.0" y="401.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">готово</text>
+<rect x="510" y="30" width="220" height="120" rx="10" fill="#08427B" stroke="#073B6F" stroke-width="2"/>
+<text x="620.0" y="71.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Менеджер</text>
+<text x="620.0" y="89.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Person]</text>
+<text x="620.0" y="109.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Ведёт меню: добавляет блюда,</text><text x="620.0" y="124.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">меняет цены и доступность</text>
+<rect x="470" y="290" width="300" height="150" rx="10" fill="#1168BD" stroke="#0B4884" stroke-width="2"/>
+<text x="620.0" y="346.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Система заказа еды</text>
+<text x="620.0" y="364.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#FFFFFF">[Software System]</text>
+<text x="620.0" y="384.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">Принимает заказы, считает сумму по меню,</text><text x="620.0" y="399.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#FFFFFF">передаёт заказ на кухню и хранит данные</text>
+<line x1="250" y1="360.0" x2="470" y2="365.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="302.2" y="338.0" width="115.6" height="49" fill="#fff" fill-opacity="0.92"/>
+<text x="360.0" y="352.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">Оформляет заказ,</text><text x="360.0" y="367.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">смотрит статус</text><text x="360.0" y="382.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
+<line x1="980" y1="360.0" x2="770" y2="365.0" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="800.7" y="345.5" width="148.6" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="875.0" y="359.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">Берёт заказы в работу</text><text x="875.0" y="374.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
+<line x1="620.0" y1="150" x2="620.0" y2="290" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="568.8" y="203.0" width="102.4" height="34" fill="#fff" fill-opacity="0.92"/>
+<text x="620.0" y="217.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">Управляет меню</text><text x="620.0" y="232.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222">[HTTP/JSON]</text>
+<text x="20" y="546" font-size="12" fill="#555">Клиенты системы - curl или Postman (отдельного веб-интерфейса нет).</text>
+</svg>
